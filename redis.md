@@ -20,3 +20,5 @@ hashtable的容器单位
 然后，通过两种途径逐步对ht[0]上的dictEntry::key，重新进行索引
 > 索引值与ht[1]大小相关，所以会分散原来索引在一个bucket上的dictEntry
 > 两种途径分别是：1)在增、改、查具体的key时，2)redis会定时逐步的对一部分key进行rehash
+
+[【Redis基本数据结构】字典实现](https://segmentfault.com/a/1190000004850844)
