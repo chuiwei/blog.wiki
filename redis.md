@@ -1,5 +1,5 @@
 # 知识点：
 ### 1.内存分配器
-三个内存分配器：libc、jemalloc、tcmalloc，其中jemalloc是默认的内存分配器，对内存碎片的处理效果最好
+三个内存分配器：libc、jemalloc、tcmalloc，其中jemalloc是默认的内存分配器，对内存碎片的处理相对比较好，好在哪里？
 ### 2.集合和有序集合的区别
 ### 3.SDS是什么东西？
