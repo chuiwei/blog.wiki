@@ -5,7 +5,7 @@ redis是个key-value的内存型数据库，每个key-value对应一个dictEntry
 使用链表来解决hash碰撞的问题，相同hash值的key放入链表后在放入bucket
 当存储的数据很多时，hashtable退化为多个链表，通过rehash的方式对bucket扩容，从而提高效率
 
-三个内存分配器：libc、jemalloc、tcmalloc，其中jemalloc是默认的内存分配器，对内存碎片的处理相对比较好，好在哪里？
+三种内存分配器：libc、jemalloc、tcmalloc，其中jemalloc是默认的内存分配器，对内存碎片的处理相对比较好，好在哪里？
 jemalloc将内存划分为小、大、巨大三个范围，每个范围内有划分了多种大小的内存块，根据存储的数据大小合理从这些内存块中选取适当的内存块进行存储，从而最大限度的利用内存，减少内存碎片的出现。4KB以下为小、4MB以下为大，4MB以上为巨大
 ### 2.集合和有序集合的区别
 集合无序，不可重复
