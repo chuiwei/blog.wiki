@@ -10,6 +10,32 @@ sudo rpm -Uvh mysql-community-server-8.0.11-1.el7.x86_64.rpm
 ```
     
 ## 2.yum安装
-
+```
+yum install mysql-community-server
+```
 ## 3.启动
+```
+service mysqld start
+```
 ## 4.修改密码
+默认用户为root，rpm安装时，会生成一个默认的临时密码
+会在日志文件打印出来 /var/log/mysqld.log
+```
+grep 'temporary password' /var/log/mysqld.log
+```
+mysql用户的密码默认必须包含大小写字母、数字、符号，所以如果想设置简单密码类似
+```
+alter user 'root'@'localhost' identified by 'root123';
+```
+
+如果想设置简单密码
+则 mysql8 之前
+```
+set global validate_password_policy=0;
+set global validate_password_length=1;
+```
+mysql8
+```
+set global validate_password.policy=0;
+set global validate_password.length=1;
+```
