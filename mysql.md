@@ -45,3 +45,28 @@ create user 'root'@'%' identified by 'root123';
 grant all privileges on *.* to 'root'@'%';
 flush priveleges;
 ```
+## 6.忘记root密码
+### 6.1 关闭mysql服务
+### 6.2 以安全模式启动mysql
+```
+cd /usr/local/mysql/bin 
+sudo su
+./mysqld_safe --skip-grant-tables &
+```
+
+新开终端
+```
+alias mysql=/usr/local/mysql/bin/mysql;
+mysql;
+mysql>use mysql;
+mysql>flush privileges;
+mysql>set password for 'root'@'localhost'=password('新密码');
+```
+
+ps -ef | grep mysql
+通过kill命令关闭所有mysql进程
+
+重新启动mysql
+```
+service start mysqld
+```
