@@ -39,3 +39,9 @@ mysql8
 set global validate_password.policy=0;
 set global validate_password.length=1;
 ```
+## 5.创建用户
+```
+create user 'root'@'%' identified by 'root123';
+grant all privileges on *.* to 'root'@'%';
+flush priveleges;
+```
