@@ -68,5 +68,5 @@ ps -ef | grep mysql
 
 重新启动mysql
 ```
-service start mysqld
+service mysqld start
 ```
