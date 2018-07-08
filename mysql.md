@@ -53,7 +53,7 @@ cd /usr/local/mysql/bin
 sudo su
 ./mysqld_safe --skip-grant-tables &
 ```
-
+### 6.3 修改密码
 新开终端
 ```
 alias mysql=/usr/local/mysql/bin/mysql;
@@ -62,7 +62,7 @@ mysql>use mysql;
 mysql>flush privileges;
 mysql>set password for 'root'@'localhost'=password('新密码');
 ```
-
+### 6.4 重启mysql服务
 ps -ef | grep mysql
 通过kill命令关闭所有mysql进程
 
